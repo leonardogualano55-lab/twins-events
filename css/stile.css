@@ -1,0 +1,244 @@
+@font-face{font-family:Titoli;src:url(../font/yellowtail.woff2) format('woff2');font-display:swap}
+@font-face{font-family:Testo;src:url(../font/lato-400.woff2) format('woff2');font-weight:400 500;font-display:swap}
+@font-face{font-family:Testo;src:url(../font/lato-700.woff2) format('woff2');font-weight:600 700;font-display:swap}
+/* le scritte (scelte dal locale il 29/12): titoli a mano in Yellowtail, testi in Lato. Dal marchio vengono il taglio storto della T dorata nei tasti e i denti della cerniera */
+
+:root{--sotto:0px;--notte:#0b0709;--vino:#3b0a15;--vino2:#5b1222;--oro:#d0a13a;--crema:#fbf6ec;--pietra:#e6d9c3;--ink:#1f1410;--fumo:#574538;--riga:#87705b;--lato:clamp(20px,5vw,88px);--taglio:14px;--molla:cubic-bezier(.16,1,.3,1)}
+@supports (height:100svh){:root{--sotto:calc(100lvh - 100svh)}}      /* sul telefono: lo spazio che la barra del browser puo' coprire */
+*{box-sizing:border-box}
+a,button,input,select,textarea{scroll-margin:104px 0 40px;touch-action:manipulation}      /* il campo scelto con la tastiera non finisce sotto la testata */
+html{-webkit-text-size-adjust:100%;background:var(--notte);scrollbar-color:var(--oro) var(--notte)}
+html.morbido{scroll-behavior:smooth}
+body{margin:0;background:var(--notte);color:var(--crema);font:400 clamp(17px,1.15vw,20px)/1.55 Testo,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+h1,h2,h3,p,ol,dl,figure{margin:0}
+h1,h2,h3{font-family:Titoli,Testo,cursive;word-spacing:.1em;font-weight:400;font-synthesis:none;text-wrap:balance}
+::selection{background:var(--oro);color:var(--ink)}
+h2{font-size:clamp(3.3rem,6.6vw,6.8rem);line-height:.98}
+h3{font-size:clamp(2.6rem,4.8vw,4.8rem);line-height:.98}
+p{text-wrap:pretty}
+:focus-visible{outline:2px solid var(--oro);outline-offset:4px}
+main{overflow-x:clip}
+main:focus{outline:none}
+.salta{position:fixed;left:16px;top:-80px;z-index:50;background:var(--oro);color:var(--ink);padding:12px 18px;transition:top .2s}
+.salta:focus{top:12px}
+
+/* tasti: una lastra d'oro tagliata come la fine della T */
+.tasto{position:relative;isolation:isolate;display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:4px calc(24px + var(--taglio)) 4px 24px;border:0;background:none;color:var(--ink);font:600 1.04rem/1.15 Testo,sans-serif;text-align:center;text-decoration:none;cursor:pointer;transition:transform .16s var(--molla)}
+.tasto::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--oro);clip-path:polygon(0 0,100% 0,calc(100% - var(--taglio)) 100%,0 100%);transition:background-color .2s}
+.tasto:hover::before{background:var(--crema)}
+.tasto:active{transform:translateY(1px)}
+.rimando{display:inline-flex;align-items:center;min-height:56px;font-weight:600;font-size:1.04rem;text-underline-offset:6px;text-decoration-thickness:2px;text-decoration-color:var(--oro)}
+.rimando:hover{text-decoration-color:currentColor}
+.azioni{display:flex;flex-wrap:wrap;gap:12px 32px}
+
+/* testata */
+.testa{position:fixed;inset:0 0 auto;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:18px var(--lato);transition:background .4s,padding .4s,opacity .45s}
+.testa::before{content:"";position:absolute;z-index:-1;inset:0 0 -46px;pointer-events:none;opacity:0;background:linear-gradient(180deg,rgba(14,7,5,.90),rgba(14,7,5,.78) 48%,rgba(14,7,5,.34) 76%,transparent);transition:opacity .5s}      /* sulla parete il menu ha solo un'ombra, senza una striscia che taglia la scena */
+.testa.piena{background:var(--notte);padding-block:10px}
+.testa.piena.sfumata{background:none}
+.testa.sfumata::before{opacity:1}
+.testa.aperta::before{opacity:0}
+.testa.nascosta:not(:focus-within){opacity:0;pointer-events:none}
+.marchio img{width:clamp(104px,9vw,142px)}
+.testa nav{display:flex;align-items:center;gap:clamp(18px,2.3vw,38px)}
+.testa nav a:not(.tasto){position:relative;text-decoration:none;font-size:1rem;font-weight:500;padding:10px 0;text-shadow:0 1px 12px rgba(0,0,0,.6)}
+.testa nav a:not(.tasto)::after{content:"";position:absolute;left:0;right:0;bottom:4px;height:2px;background:var(--oro);transform:scaleX(0);transform-origin:0 50%;transition:transform .45s var(--molla)}
+.testa nav a:not(.tasto):hover::after,.testa nav a[aria-current]::after{transform:none}
+.testa .tasto{--taglio:11px;min-height:44px;padding:2px 31px 2px 20px}
+.testa .corto{display:none;white-space:nowrap}
+.menu{display:none}
+
+/* il film */
+.film{position:relative;height:740vh;height:740lvh}
+.palco{position:sticky;top:0;height:100vh;height:100lvh;overflow:hidden;background:var(--notte)}
+/* il film e la parete sono la stessa scena: la parete aspetta dietro la fodera rossa, che si scioglie nella pietra (--pass: quanto dura il passaggio) */
+.unito{--pass:125vh;--pass:125lvh}
+.unito .film{height:calc(740vh + var(--pass));height:calc(740lvh + var(--pass));z-index:2;pointer-events:none}
+.unito .palco{pointer-events:auto}
+.unito .palco.passa{background:none}
+.unito .parete.viva{margin-top:calc(-100vh - var(--pass));margin-top:calc(-100lvh - var(--pass));height:calc(640vh + var(--pass));height:calc(640lvh + var(--pass))}
+.unito #feste,.unito main{scroll-margin-top:calc(-1*var(--pass))}
+.palco>canvas,.primo{position:absolute;inset:0;width:100%;height:100%}
+.palco>canvas{z-index:1;pointer-events:none}
+.primo{z-index:2;object-fit:cover;object-position:67% 50%;transition:opacity .5s}
+.primo.via{opacity:0;pointer-events:none}
+.velo{position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(180deg,rgba(4,6,12,.55),transparent 22%),linear-gradient(0deg,rgba(4,6,12,.5),transparent 34%)}
+.battuta{--v:1;position:absolute;z-index:3;left:var(--lato);bottom:clamp(84px,13vh,150px);max-width:min(47vw,860px);opacity:var(--v);transform:translateY(calc((1 - var(--v))*26px*var(--s,1)));visibility:hidden;text-shadow:0 2px 34px rgba(2,4,10,.75)}
+.battuta.viva{visibility:visible}
+h1,.strada{font-size:clamp(3.1rem,5.9vw,6.2rem);line-height:.98}
+.strada{margin:0;font-family:Titoli,Testo,cursive;word-spacing:.1em}
+.strada::before{content:"";position:absolute;z-index:-1;inset:-60px -90px -70px -60px;background:radial-gradient(closest-side,rgba(4,5,10,.62),rgba(4,5,10,.40) 55%,transparent)}      /* quando il bar si accende le parole restano leggibili */
+/* la scritta si scrive da sola, una riga dopo l'altra */
+.scrive .riga{--k:clamp(0,var(--w,1)*2,1);display:block;width:max-content;padding:.28em .2em;margin:-.28em -.2em;-webkit-mask-image:linear-gradient(97deg,#000 calc(var(--k)*118% - 18%),transparent calc(var(--k)*118%));mask-image:linear-gradient(97deg,#000 calc(var(--k)*118% - 18%),transparent calc(var(--k)*118%))}
+.scrive .riga+.riga{--k:clamp(0,var(--w,1)*2 - 1,1);margin-top:-.56em}
+.salta-film{position:absolute;z-index:4;right:var(--lato);bottom:calc(20px + var(--sotto) + env(safe-area-inset-bottom));padding:12px 0;font-size:1rem;text-underline-offset:5px;text-decoration-color:var(--oro);text-shadow:0 1px 12px #000}
+.salta-film:hover{color:#ffe2a4}
+
+/* dietro la cerniera: la fodera rosso vino, il marchio acceso dal filo di luce (tela) e l'invito */
+.dietro{position:absolute;inset:0;z-index:0;visibility:hidden;display:grid;align-items:start;justify-items:center;padding:var(--giu,58vh) var(--lato) var(--sotto);text-align:center;transform:scale(var(--z,1))}
+.dietro::before{content:"";position:absolute;inset:0;z-index:-1;opacity:var(--fodera,1);background:linear-gradient(100deg,rgba(0,0,0,.30),transparent 18%,rgba(255,120,120,.05) 31%,transparent 44%,rgba(0,0,0,.22) 62%,transparent 80%,rgba(0,0,0,.34)),radial-gradient(ellipse 80% 75% at 50% 38%,#64152a,var(--vino) 58%,#22050b)}
+.dietro .dentro{--v:1;display:grid;gap:clamp(24px,3.4vh,38px);justify-items:center;opacity:var(--v);transform:translateY(calc((1 - var(--v))*30px))}
+.dietro h2{font-size:clamp(2.6rem,4.4vw,4.8rem);line-height:1.02;max-width:13.6em}
+.dietro .azioni{justify-content:center}
+.solo2d{display:none}
+.senza3d .dietro{align-content:center;gap:clamp(24px,5vh,48px);padding-top:84px}
+.senza3d .solo2d{display:block;width:min(72vw,110vh,680px);height:auto}
+
+/* la parete delle feste: un muro solo, la camera passa da una festa all'altra */
+.parete{position:relative;z-index:1;background:#120b0a}
+.parete .scena{position:relative}
+.parete canvas{display:none}
+.passo{position:relative;min-height:100vh;display:grid;align-items:end;overflow:hidden}
+.passo>picture{display:contents}
+.passo .ferma{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.passo>div{position:relative;display:grid;gap:clamp(20px,2.6vh,30px);justify-items:start;width:min(46%,720px);padding:110px 0 clamp(64px,12vh,130px) var(--lato);text-shadow:0 1px 18px rgba(14,7,5,.7)}
+.passo.destra>div{justify-self:end;padding:110px var(--lato) clamp(64px,12vh,130px) 0}
+.passo h2,.passo h3{font-size:clamp(3.8rem,8vw,7.6rem);line-height:.94}
+.passo p{max-width:29rem;font-size:1.14em;line-height:1.5;color:#f3e9da}
+.passo .tasto{text-shadow:none}
+.punto{position:absolute;left:0;bottom:0;width:1px;height:100vh;height:100lvh;pointer-events:none}
+.parete.viva{height:640vh;height:640lvh}
+.viva .scena{position:sticky;top:0;height:100vh;height:100lvh;overflow:hidden}
+.viva .passo::before{content:"";opacity:var(--ombra,1);position:absolute;inset:0;pointer-events:none;background:linear-gradient(78deg,rgba(14,7,5,.72),rgba(14,7,5,.44) 28%,transparent 54%)}      /* ombra solo dietro le parole */
+.viva .passo.destra::before{background:linear-gradient(-78deg,rgba(14,7,5,.72),rgba(14,7,5,.44) 28%,transparent 54%)}
+.viva canvas{display:block;position:absolute;inset:0;width:100%;height:100%}
+.viva .passo{--v:0;position:absolute;inset:0;z-index:2;min-height:0;opacity:var(--v);overflow:visible}      /* invisibile ma raggiungibile: con Tab la camera va alla festa giusta */
+.viva .passo:not(.acceso){pointer-events:none}
+.viva .passo .ferma{display:none}
+.viva .passo>div{transform:translateY(calc((1 - var(--v))*44px*var(--s,1) + var(--sale,0px)))}
+
+
+/* richiesta: righe da compilare, come sul registro delle prenotazioni */
+/* il muro delle feste resta fermo finche' l'invito non lo copre: --forma e' la sua altezza (la misura pagina.js) */
+.unito .parete.viva{height:calc(640vh + var(--pass) + var(--forma,100vh));height:calc(640lvh + var(--pass) + var(--forma,100vh))}
+.unito .punto{bottom:var(--forma,100vh)}
+.unito .richiesta{margin-top:calc(-1*var(--forma,100vh));scroll-margin-top:calc(64px - var(--busta));pointer-events:none}
+.richiesta{--orlo:clamp(96px,9vw,136px);position:relative;z-index:2;overflow-x:clip;scroll-margin-top:64px;color:var(--ink)}
+/* l'invito: carta di cotone e cornice d'oro (blender/carta.py, blender/invito.py). */
+/* con il 3D arriva una busta chiusa (blender/busta.py): il lembo si apre, la lettera esce e viene avanti fino a riempire lo schermo. La muove lettera() in pagina.js; --busta e' lo scorrimento che le serve */
+.corsa,.busta{display:none}
+.unito{--busta:260vh;--busta:260lvh}
+.unito .corsa{display:block;height:var(--busta)}
+.unito .invito{position:sticky;top:0;z-index:2;opacity:0}
+.unito .invito.fuori{opacity:1}
+.unito .invito.letta{pointer-events:auto}
+.unito .busta{display:block;position:sticky;top:0;z-index:1;height:100vh;height:100lvh;margin-bottom:-100vh;margin-bottom:-100lvh;overflow:clip;perspective:1700px;visibility:hidden}
+.unito .busta.davanti{z-index:3}
+.unito .parete .scena::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:var(--buio,0);background:radial-gradient(90% 80% at 50% 56%,rgba(16,4,8,.34),rgba(7,2,4,.90))}
+.busta>div{position:absolute;left:50%;top:0;aspect-ratio:1400/960;transform-style:preserve-3d;will-change:transform}
+.busta img{position:absolute;left:0;top:0;width:100%;height:auto;transform-origin:50% 0}
+.busta .dentro{border-radius:3px;box-shadow:0 40px 90px 6px rgba(0,0,0,.62)}
+.busta .tasca{filter:drop-shadow(0 -2px 4px rgba(20,4,8,.55))}
+.busta .lembo{will-change:transform}
+.invito{position:relative;min-height:100vh;min-height:100lvh;transform-origin:50% 0;background:linear-gradient(104deg,rgba(255,249,235,.30),transparent 42%,rgba(74,44,20,.20)),#ece0cd url(../img/invito-carta.webp) 0 0/512px;box-shadow:0 2px 0 #cdbb9b,0 4px 0 #a8916b,0 0 90px 14px rgba(5,2,3,.62);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:48px clamp(40px,7vw,130px);padding:clamp(110px,15vh,170px) max(var(--lato),calc(var(--orlo)*.86));align-items:start;align-content:center}
+.invito::before{content:"";position:absolute;inset:0;pointer-events:none;border:var(--orlo) solid transparent;border-image:url(../img/invito-oro.webp) 170 stretch}
+.richiesta::after{content:"";position:absolute;left:0;right:0;top:100%;height:70px;pointer-events:none;background:linear-gradient(180deg,rgba(5,3,6,.62),rgba(5,3,6,.22) 38%,transparent)}      /* l'ombra del muro sulla foto */
+.richiesta .testo{display:grid;gap:28px;position:sticky;top:120px}
+.richiesta .testo p{max-width:27rem;font-size:1.1em}
+.modulo form{display:grid}
+.campo{display:grid;grid-template-columns:minmax(8.5rem,.42fr) 1fr;column-gap:24px;align-items:center;border-bottom:1.5px solid var(--riga)}
+label{font-weight:600;padding-block:12px}
+label small{display:block;font-weight:400;font-size:.88em;color:var(--fumo)}
+input,select,textarea{width:100%;min-height:68px;padding:12px;border:0;border-radius:0;background-color:transparent;color:inherit;font:500 1.2rem/1.4 Testo,sans-serif;font-variant-numeric:tabular-nums;transition:background-color .2s}
+input:hover,select:hover,textarea:hover{background-color:rgba(255,252,245,.45)}
+input:focus,select:focus,textarea:focus{background-color:rgba(255,252,245,.7);outline:2px solid var(--vino2);outline-offset:-2px}
+select{cursor:pointer;appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--vino2) 50%),linear-gradient(-45deg,transparent 50%,var(--vino2) 50%);background-repeat:no-repeat;background-size:7px 7px;background-position:calc(100% - 23px) 54%,calc(100% - 16px) 54%;padding-right:46px}
+option{background:var(--crema);color:var(--ink)}
+textarea{display:block;padding-block:20px;resize:none;field-sizing:content;max-height:60vh}
+.campo:has([aria-invalid=true]){border-color:#96260f}
+.err{grid-column:2;color:#8c220c;font-size:1rem;padding:0 12px 14px}
+.err:empty{display:none}
+.modulo form .tasto{justify-self:start;margin-top:32px}
+.pronto{margin-top:40px;padding:clamp(24px,2.8vw,44px);background:var(--vino);color:var(--crema);display:grid;gap:20px}
+.richiesta :focus-visible{outline-color:var(--vino2)}
+.pronto :focus-visible{outline-color:var(--oro)}
+.modulo form .tasto{color:var(--crema)}
+.modulo form .tasto::before{background:var(--vino2)}
+.modulo form .tasto:hover::before{background:var(--ink)}
+.pronto[hidden]{display:none}
+.pronto:focus{outline:none}
+.pronto h3{font-size:clamp(2.4rem,3.1vw,3.2rem)}
+.msg{white-space:pre-line;font-size:1.1rem;overflow-wrap:anywhere}
+.esito{color:#dccfc6}
+
+/* dove */
+/* il muro sale come un sipario e scopre la foto del locale, gia' ferma dietro */
+.dove{position:relative;z-index:0;margin-top:-100vh;margin-top:-100lvh;height:200vh;height:200lvh;scroll-margin-top:-100vh;scroll-margin-top:-100lvh}
+.quadro{position:sticky;top:0;height:100vh;height:100lvh;min-height:620px;overflow:hidden;background:#0c1a33}
+.quadro>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 46%}
+.quadro::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(270deg,rgba(6,12,28,.80),rgba(6,12,28,.62) 28%,rgba(6,12,28,.30) 40%,transparent 58%)}
+.dove .testo{position:absolute;z-index:2;right:var(--lato);top:50%;transform:translateY(-46%);width:min(24.5vw,410px);display:grid;gap:30px;justify-items:start}
+.dove h2{font-size:clamp(3.4rem,5.4vw,5.8rem)}
+.dove .testo>p{font-size:1.1em}
+.dove dl{display:grid;gap:16px}
+.dove dt{color:#dfe5f1;font-size:.98rem}
+.dove dd{margin:0;font-size:1.2rem;font-weight:500}
+.dove dd a{display:inline-block;padding:10px 0;margin:-10px 0;text-decoration-color:var(--oro);text-underline-offset:5px}
+.dove dd a:hover{color:#ffe2a4}
+
+/* piede */
+.piede{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:26px clamp(32px,6vw,100px);padding:48px var(--lato) calc(48px + env(safe-area-inset-bottom));font-size:1rem}
+.piede img{width:130px}
+.piede nav{display:flex;flex-wrap:wrap;gap:8px 28px}
+.piede nav a{padding:11px 0;text-decoration:none}
+.piede nav a:hover{text-decoration:underline;text-decoration-color:var(--oro);text-underline-offset:5px}
+.piede div{display:grid;gap:4px;max-width:26rem}
+.piede .nota{color:#b9adab}
+
+@media (max-width:1080px){.testa nav{gap:18px}.testa nav a:not(.tasto){font-size:.96rem}.piede{grid-template-columns:auto 1fr}.piede div{grid-column:1/-1}}
+@media (max-width:820px){
+  .menu{display:grid;place-content:center;gap:9px;width:48px;height:48px;margin-right:-10px;border:0;background:none;cursor:pointer;z-index:2}
+  .menu i{width:28px;height:2px;background:var(--crema);transition:.3s var(--molla)}
+  .aperta .menu i:first-child{transform:translateY(5.5px) rotate(45deg)}
+  .aperta .menu i:last-child{transform:translateY(-5.5px) rotate(-45deg)}
+  .marchio{z-index:2;padding:5px 0;margin-block:-5px}
+  .testa{gap:14px}
+  .testa .corto{display:inline-flex;margin-left:auto;min-height:44px;padding:2px 28px 2px 17px;font-size:.95rem;opacity:0;visibility:hidden;transform:translateY(-8px);transition:opacity .25s,transform .35s var(--molla),visibility 0s .25s}
+  .testa.piena:not(.qui):not(.aperta) .corto{opacity:1;visibility:visible;transform:none;transition:opacity .25s,transform .35s var(--molla)}
+  .testa nav{position:fixed;inset:0;height:100dvh;background:var(--vino);flex-direction:column;align-items:flex-start;justify-content:center;gap:8px;padding:90px var(--lato) 40px;visibility:hidden;opacity:0;transition:opacity .3s,visibility 0s .3s}
+  .aperta nav{visibility:visible;opacity:1;transition:opacity .3s}
+  .testa nav a:not(.tasto){font:400 3.1rem/1.1 Titoli,cursive;padding:8px 0;text-shadow:none}
+  .testa nav .tasto{margin-top:22px;min-height:54px}
+  .testa.aperta{background:none}
+  .film{height:660vh;height:660lvh}
+  .unito{--pass:105vh;--pass:105lvh}
+  .unito .film{height:calc(660vh + var(--pass));height:calc(660lvh + var(--pass))}
+  .battuta{max-width:none;right:var(--lato);bottom:calc(96px + var(--sotto) + env(safe-area-inset-bottom))}
+  h1,.strada{font-size:clamp(2.8rem,13vw,5rem)}
+  .salta-film{left:var(--lato);right:auto}
+  .dietro .azioni{flex-direction:column;align-items:stretch;width:min(100%,330px)}
+  .dietro .rimando{align-self:center}
+  .passo>div,.passo.destra>div{justify-self:stretch;width:auto;gap:16px;padding:0 var(--lato) calc(52px + var(--sotto) + env(safe-area-inset-bottom))}
+  .passo.titolo>div{padding-bottom:calc(124px + var(--sotto) + env(safe-area-inset-bottom))}
+  .passo h2,.passo h3{font-size:clamp(3.2rem,14.6vw,6rem)}
+  .passo p{font-size:1.04em}
+  .parete.viva{height:560vh;height:560lvh}
+  .unito .parete.viva{height:calc(560vh + var(--pass) + var(--forma,100vh));height:calc(560lvh + var(--pass) + var(--forma,100vh))}
+  .viva .passo::before,.viva .passo.destra::before{background:linear-gradient(0deg,rgba(14,7,5,.90),rgba(14,7,5,.72) 30%,transparent 62%)}
+  .richiesta{--orlo:64px}
+  .invito{grid-template-columns:1fr;gap:40px;padding-block:84px}
+  .richiesta .testo{position:static}
+  .quadro>img{object-position:41% 50%}
+  .quadro::before{background:linear-gradient(0deg,rgba(6,8,18,.94),rgba(6,8,18,.80) 34%,rgba(6,8,18,.30) 52%,transparent 64%)}
+  .dove .testo{left:var(--lato);right:var(--lato);top:auto;bottom:calc(36px + var(--sotto) + env(safe-area-inset-bottom));transform:none;width:auto;gap:18px}
+  .piede{grid-template-columns:1fr}
+}
+@media (max-width:359px){.passo.titolo>div{padding-bottom:calc(52px + var(--sotto) + env(safe-area-inset-bottom))}.testa .corto{padding-inline:12px 23px;font-size:.84rem}.marchio img{width:92px}}
+@media (max-width:480px){.campo{grid-template-columns:1fr;padding-top:8px}.campo label{padding-block:6px}.campo input,.campo select,.campo textarea{min-height:52px;margin-bottom:12px}.err{grid-column:1;padding-inline:0}.modulo form .tasto,.pronto .tasto{width:100%}.pronto .azioni{flex-direction:column}}
+@media (max-height:560px) and (min-width:821px){h1,.strada{font-size:3.4rem}.battuta{bottom:70px}}
+
+@media (prefers-reduced-motion:reduce){
+  html.morbido{scroll-behavior:auto}
+  .film,.palco{height:auto}
+  .palco{position:relative;overflow:visible;padding-top:100vh}
+  .palco>canvas,.primo,.velo{height:100vh}
+  .velo{bottom:auto}
+  .battuta{bottom:auto;top:auto;transform:none}
+  .palco .battuta{top:72vh}
+  .dietro{position:relative;visibility:visible;min-height:90vh;align-content:center;gap:clamp(24px,5vh,48px);padding-top:84px}
+  .dietro .solo2d{display:block;width:min(72vw,110vh,680px);height:auto}
+  .salta-film{display:none}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}

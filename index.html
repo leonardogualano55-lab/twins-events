@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="it" data-v="6">
+<head>
+<!-- Realizzato con ORBITA Skill © ORBITA — ORBITA-SK-2026-7Q4M -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Twins Events Lizzano: feste private, lauree, compleanni e serate</title>
+<meta name="description" content="Cocktail bar con terrazza a Lizzano, in provincia di Taranto. Si affitta per compleanni, feste di laurea ed eventi privati, e organizza serate dove si balla.">
+<meta name="theme-color" content="#120609">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="it_IT">
+<meta property="og:title" content="Twins Events Lizzano">
+<meta property="og:description" content="Il locale per compleanni, lauree, eventi privati e serate dove si balla.">
+<meta property="og:image" content="https://leonardogualano55-lab.github.io/twins-events/img/ingresso.webp">
+<link rel="icon" href="img/icona.png">
+<link rel="preload" href="font/yellowtail.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="img/primo.webp" as="image">
+<link rel="stylesheet" href="css/stile.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<a class="salta" href="#contenuto">Vai al contenuto</a>
+
+<header class="testa" id="testa">
+  <a class="marchio" href="#film"><img src="img/logo.png" width="682" height="233" alt="Twins Events, torna all'inizio"></a>
+  <a class="tasto corto" href="#richiesta-data">Chiedi una data</a>
+  <button class="menu" id="menu" type="button" aria-expanded="false" aria-controls="voci" aria-label="Apri il menu"><i></i><i></i></button>
+  <nav id="voci" aria-label="Principale">
+    <a href="#feste">Feste private</a>
+    <a href="#serate">Serate</a>
+    <a href="#dove">Dove siamo</a>
+    <a class="tasto" href="#richiesta-data">Chiedi una data</a>
+  </nav>
+</header>
+
+<section class="film" id="film" data-fine="220" data-base="film_insegna" aria-label="Twins Events">
+  <div class="palco" id="palco">
+    <img class="primo" id="primo" src="img/primo.webp" width="1600" height="900" alt="" fetchpriority="high">
+    <div class="battuta apre viva" data-da="0" data-a="30">
+      <h1>Cocktail bar per feste ed eventi a Lizzano</h1>
+    </div>
+    <p class="battuta strada scrive" data-da="38" data-a="92"><span class="riga">Stasera</span> <span class="riga">si festeggia qui</span></p>
+    <div class="dietro" id="dietro">
+      <img class="solo2d" src="img/logo.png" width="682" height="233" alt="">
+      <div class="dentro">
+        <h2>Compleanni, lauree, eventi&nbsp;privati e serate dove si&nbsp;balla</h2>
+        <div class="azioni"><a class="tasto" href="#richiesta-data">Chiedi una data</a><a class="rimando" href="#feste">Guarda le feste</a></div>
+      </div>
+    </div>
+    <canvas id="tela" aria-hidden="true"></canvas>
+    <div class="velo" aria-hidden="true"></div>
+
+    <a class="salta-film" href="#feste">Salta l'introduzione</a>
+  </div>
+</section>
+
+<main id="contenuto" tabindex="-1">
+
+  <section class="parete" id="feste" aria-label="Feste ed eventi privati">
+    <div class="scena">
+      <canvas id="muro" aria-hidden="true"></canvas>
+      <div class="passo titolo">
+        <picture><source media="(max-width:820px) and (orientation:portrait)" srcset="img/parete-0t.webp"><img class="ferma" src="img/parete-0.webp" width="1600" height="900" alt="" loading="lazy"></picture>
+        <div>
+          <h2>Feste ed eventi privati</h2>
+          <p>Puoi prenotare qualche tavolo o prendere tutto il locale. Dicci il giorno e quanti siete.</p>
+        </div>
+      </div>
+      <article class="passo">
+        <picture><source media="(max-width:820px) and (orientation:portrait)" srcset="img/parete-1t.webp"><img class="ferma" src="img/parete-1.webp" width="1600" height="900" alt="Due palloncini dorati a forma di 18 davanti al muro di pietra" loading="lazy"></picture>
+        <div>
+          <h3>Compleanni</h3>
+          <p>Un tavolo per pochi o la festa con tutti: scrivici quanti siete e che cosa vuoi fare.</p>
+          <a class="tasto" href="#richiesta-data" data-tipo="Compleanno">Chiedi per un compleanno</a>
+        </div>
+      </article>
+      <article class="passo destra">
+        <picture><source media="(max-width:820px) and (orientation:portrait)" srcset="img/parete-2t.webp"><img class="ferma" src="img/parete-2.webp" width="1600" height="900" alt="Una corona d'alloro con il nastro rosso appesa al muro di pietra" loading="lazy"></picture>
+        <div>
+          <h3>Feste di laurea</h3>
+          <p>Appena sai il giorno della proclamazione, scrivici: la sera si festeggia qui.</p>
+          <a class="tasto" href="#richiesta-data" data-tipo="Festa di laurea">Chiedi per una laurea</a>
+        </div>
+      </article>
+      <article class="passo">
+        <picture><source media="(max-width:820px) and (orientation:portrait)" srcset="img/parete-3t.webp"><img class="ferma" src="img/parete-3.webp" width="1600" height="900" alt="Un cartello rosso con il marchio Twins e la scritta Festa privata" loading="lazy"></picture>
+        <div>
+          <h3>Il locale tutto per te</h3>
+          <p>Affitti Twins per una sera ed entra solo chi inviti tu.</p>
+          <a class="tasto" href="#richiesta-data" data-tipo="Affitto di tutto il locale">Chiedi di affittarlo</a>
+        </div>
+      </article>
+      <article class="passo">
+        <picture><source media="(max-width:820px) and (orientation:portrait)" srcset="img/parete-4t.webp"><img class="ferma" src="img/parete-4.webp" width="1600" height="900" alt="Una palla a specchi che manda macchie di luce sul muro di pietra" loading="lazy"></picture>
+        <div>
+          <h3>Serate dove si balla</h3>
+          <p>Organizziamo serate con musica da ballare. Le prossime date escono sul nostro Instagram.</p>
+          <a class="tasto" href="https://www.instagram.com/twinseventss/" target="_blank" rel="noopener">Guarda le prossime serate</a>
+        </div>
+      </article>
+    </div>
+    <span class="punto" id="serate"></span>
+  </section>
+
+  <section class="richiesta" id="richiesta-data">
+    <div class="invito">
+    <div class="testo">
+      <h2>Chiedi la tua data</h2>
+      <p>Compila qui e il messaggio si scrive da solo. Ce lo mandi su Instagram e ti rispondiamo: la data è tua quando te la confermiamo.</p>
+    </div>
+    <div class="modulo">
+      <form id="richiesta" novalidate>
+        <div class="campo"><label for="r-tipo">Per cosa vuoi venire?</label>
+          <select id="r-tipo" name="tipo"><option>Un tavolo</option><option>Compleanno</option><option>Festa di laurea</option><option>Affitto di tutto il locale</option><option>Aperitivo di lavoro</option><option>Altra festa privata</option></select></div>
+        <div class="campo"><label for="r-data">Giorno</label><input id="r-data" name="data" type="date" required aria-describedby="e-data"><p class="err" id="e-data" aria-live="polite"></p></div>
+        <div class="campo"><label for="r-persone">Persone</label><input id="r-persone" name="persone" type="number" inputmode="numeric" min="1" max="500" step="1" required aria-describedby="e-persone"><p class="err" id="e-persone" aria-live="polite"></p></div>
+        <div class="campo"><label for="r-nome">Il tuo nome</label><input id="r-nome" name="nome" type="text" autocomplete="name" maxlength="60" required aria-describedby="e-nome"><p class="err" id="e-nome" aria-live="polite"></p></div>
+        <div class="campo"><label for="r-note">Altro da dirci <small>se vuoi</small></label><textarea id="r-note" name="note" rows="3" maxlength="500"></textarea></div>
+        <button class="tasto" type="submit">Prepara il messaggio</button>
+      </form>
+      <div class="pronto" id="pronto" hidden tabindex="-1">
+        <h3>Il tuo messaggio è pronto</h3>
+        <p class="msg" id="msg"></p>
+        <div class="azioni"><button class="tasto" id="copia" type="button">Copia il messaggio</button><a class="rimando" id="invia" href="https://www.instagram.com/twinseventss/" target="_blank" rel="noopener">Apri Instagram</a></div>
+        <p class="esito" id="esito" role="status">Copialo, apri Instagram e incollalo in un messaggio a @twinseventss.</p>
+      </div>
+    </div>
+    </div>
+  </section>
+
+  <section class="dove" id="dove">
+    <div class="quadro">
+    <img src="img/ingresso.webp" srcset="img/ingresso-900.webp 900w, img/ingresso.webp 1792w" sizes="100vw" width="1792" height="1344" alt="L'ingresso di Twins Events al tramonto, con l'insegna accesa e le vetrine illuminate" loading="lazy">
+    <div class="testo">
+      <h2>Ci trovi a Lizzano</h2>
+      <p>In provincia di Taranto, nel palazzo ad angolo con la terrazza sopra.</p>
+      <dl>
+        <div><dt>Instagram</dt><dd><a href="https://www.instagram.com/twinseventss/" target="_blank" rel="noopener">@twinseventss</a></dd></div>
+        <div id="riga-tel" hidden><dt>Telefono</dt><dd><a id="tel" href="#dove"></a></dd></div>
+      </dl>
+      <a class="tasto" href="https://www.google.com/maps/search/?api=1&amp;query=Twins%20Events%20Lizzano%20TA" target="_blank" rel="noopener">Apri Google Maps</a>
+    </div>
+    </div>
+  </section>
+</main>
+
+<footer class="piede">
+  <img src="img/logo.png" width="682" height="233" alt="Twins Events" loading="lazy">
+  <nav aria-label="Piè di pagina"><a href="#feste">Feste private</a><a href="#serate">Serate</a><a href="#richiesta-data">Chiedi una data</a><a href="#dove">Dove siamo</a></nav>
+  <div>
+    <p>Bevi responsabilmente. Alcolici vietati ai minori di 18 anni.</p>
+    <p class="nota">Anteprima del sito: testi e contatti da confermare con il locale.</p>
+  </div>
+</footer>
+
+<script src="js/pagina.js" defer></script>
+<script type="module" src="js/film.js"></script>
+</body>
+</html>
