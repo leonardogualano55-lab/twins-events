@@ -31,9 +31,9 @@ async function rilievo(blob, min) {
 /* un oggetto con la trasparenza, colori gia' moltiplicati */
 async function oggetto(blob) { const { data: p, width: w, height: h } = await pixel(blob, { premultiplyAlpha: 'premultiply' }); for (let i = 3; i < p.length; i += 4) { const a = p[i]; if (a < 255) { p[i - 3] = p[i - 3] * a / 255 + .5; p[i - 2] = p[i - 2] * a / 255 + .5; p[i - 1] = p[i - 1] * a / 255 + .5; } } return { w, h, d: new Uint8Array(p.buffer) }; }
 
-onmessage = async ({ data: { id, url, z, min } }) => {
+onmessage = async ({ data: { id, url, z, min, f: uf, fz: uz, fmin } }) => {
   try {
     if (z === undefined) { const o = await oggetto(await prendi(url)); postMessage({ id, o }, [o.d.buffer]); return; }
-    const [a, b] = await Promise.all([prendi(url), z ? prendi(z).catch(() => null) : null]), f = await foto(a), r = b && await rilievo(b, min); postMessage({ id, o: { f, z: r } }, [f.y.buffer, f.c.buffer, ...(r ? [r.d.buffer] : [])]);
+    const [a, b, c, e] = await Promise.all([url, z, uf, uz].map(u => u ? prendi(u) : null)), f = await foto(a), r = b && await rilievo(b, min), s = c && await oggetto(c), fz = e && await rilievo(e, fmin); postMessage({ id, o: { f, z: r, s, fz } }, [f.y.buffer, f.c.buffer, ...[r, s, fz].filter(Boolean).map(x => x.d.buffer)]);      // s: cavo e lampadine, con la loro distanza
   } catch (e) { postMessage({ id, male: String(e) }); }
 };
