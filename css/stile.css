@@ -51,11 +51,11 @@ main:focus{outline:none}
 .menu{display:none}
 
 /* il film */
-.film{position:relative;height:740vh;height:740lvh}
+.film{position:relative;height:798vh;height:798lvh}
 .palco{position:sticky;top:0;height:100vh;height:100lvh;overflow:hidden;background:var(--notte)}
 /* il film e la parete sono la stessa scena: la parete aspetta dietro la fodera rossa, che si scioglie nella pietra (--pass: quanto dura il passaggio) */
 .unito{--pass:125vh;--pass:125lvh}
-.unito .film{height:calc(740vh + var(--pass));height:calc(740lvh + var(--pass));z-index:2;pointer-events:none}
+.unito .film{height:calc(798vh + var(--pass));height:calc(798lvh + var(--pass));z-index:2;pointer-events:none}
 .unito .palco{pointer-events:auto}
 .unito .palco.passa{background:none}
 .unito .parete.viva{margin-top:calc(-100vh - var(--pass));margin-top:calc(-100lvh - var(--pass));height:calc(640vh + var(--pass));height:calc(640lvh + var(--pass))}
@@ -203,9 +203,9 @@ textarea{display:block;padding-block:20px;resize:none;field-sizing:content;max-h
   .testa nav a:not(.tasto){font:400 3.1rem/1.1 Titoli,cursive;padding:8px 0;text-shadow:none}
   .testa nav .tasto{margin-top:22px;min-height:54px}
   .testa.aperta{background:none}
-  .film{height:660vh;height:660lvh}
+  .film{height:711vh;height:711lvh}
   .unito{--pass:105vh;--pass:105lvh}
-  .unito .film{height:calc(660vh + var(--pass));height:calc(660lvh + var(--pass))}
+  .unito .film{height:calc(711vh + var(--pass));height:calc(711lvh + var(--pass))}
   .battuta{max-width:none;right:var(--lato);bottom:calc(96px + var(--sotto) + env(safe-area-inset-bottom))}
   h1,.strada{font-size:clamp(2.8rem,13vw,5rem)}
   .salta-film{left:var(--lato);right:auto}
