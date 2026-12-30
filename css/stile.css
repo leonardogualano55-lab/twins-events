@@ -65,8 +65,9 @@ main:focus{outline:none}
 .primo{z-index:2;object-fit:cover;object-position:67% 50%;transition:opacity .5s}
 .primo.via{opacity:0;pointer-events:none}
 .velo{position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(180deg,rgba(4,6,12,.55),transparent 22%),linear-gradient(0deg,rgba(4,6,12,.5),transparent 34%)}
-.battuta{--v:1;position:absolute;z-index:3;left:var(--lato);bottom:clamp(84px,13vh,150px);max-width:min(47vw,860px);opacity:var(--v);transform:translateY(calc((1 - var(--v))*26px*var(--s,1)));visibility:hidden;text-shadow:0 2px 34px rgba(2,4,10,.75)}
-.battuta.viva{visibility:visible}
+.battuta{--v:1;position:absolute;z-index:3;left:var(--lato);bottom:clamp(84px,13vh,150px);max-width:min(47vw,860px);opacity:var(--v);transform:translateY(calc((1 - var(--v))*26px*var(--s,1)));visibility:hidden;text-shadow:0 2px 34px rgba(2,4,10,.75);will-change:transform,opacity}      /* il testo con la sua ombra si disegna una volta, poi si sposta soltanto */
+.battuta.viva,.battuta.nota{visibility:visible}
+.scrive.scritto .riga{-webkit-mask-image:none;mask-image:none}
 h1,.strada{font-size:clamp(3.1rem,5.9vw,6.2rem);line-height:.98}
 .strada{margin:0;font-family:Titoli,Testo,cursive;word-spacing:.1em}
 .strada::before{content:"";position:absolute;z-index:-1;inset:-60px -90px -70px -60px;background:radial-gradient(closest-side,rgba(4,5,10,.62),rgba(4,5,10,.40) 55%,transparent)}      /* quando il bar si accende le parole restano leggibili */
@@ -77,9 +78,9 @@ h1,.strada{font-size:clamp(3.1rem,5.9vw,6.2rem);line-height:.98}
 .salta-film:hover{color:#ffe2a4}
 
 /* dietro la cerniera: la fodera rosso vino, il marchio acceso dal filo di luce (tela) e l'invito */
-.dietro{position:absolute;inset:0;z-index:0;visibility:hidden;display:grid;align-items:start;justify-items:center;padding:var(--giu,58vh) var(--lato) var(--sotto);text-align:center;transform:scale(var(--z,1))}
-.dietro::before{content:"";position:absolute;inset:0;z-index:-1;opacity:var(--fodera,1);background:linear-gradient(100deg,rgba(0,0,0,.30),transparent 18%,rgba(255,120,120,.05) 31%,transparent 44%,rgba(0,0,0,.22) 62%,transparent 80%,rgba(0,0,0,.34)),radial-gradient(ellipse 80% 75% at 50% 38%,#64152a,var(--vino) 58%,#22050b)}
-.dietro .dentro{--v:1;display:grid;gap:clamp(24px,3.4vh,38px);justify-items:center;opacity:var(--v);transform:translateY(calc((1 - var(--v))*30px))}
+.dietro{position:absolute;inset:0;z-index:0;visibility:hidden;display:grid;align-items:start;justify-items:center;padding:var(--giu,58vh) var(--lato) var(--sotto);text-align:center;transform:scale(var(--z,1));will-change:transform}
+.dietro::before{content:"";position:absolute;inset:0;z-index:-1;opacity:var(--fodera,1);will-change:opacity;background:linear-gradient(100deg,rgba(0,0,0,.30),transparent 18%,rgba(255,120,120,.05) 31%,transparent 44%,rgba(0,0,0,.22) 62%,transparent 80%,rgba(0,0,0,.34)),radial-gradient(ellipse 80% 75% at 50% 38%,#64152a,var(--vino) 58%,#22050b)}
+.dietro .dentro{--v:1;will-change:transform,opacity;display:grid;gap:clamp(24px,3.4vh,38px);justify-items:center;opacity:var(--v);transform:translateY(calc((1 - var(--v))*30px))}
 .dietro h2{font-size:clamp(2.6rem,4.4vw,4.8rem);line-height:1.02;max-width:13.6em}
 .dietro .azioni{justify-content:center}
 .solo2d{display:none}
@@ -104,10 +105,10 @@ h1,.strada{font-size:clamp(3.1rem,5.9vw,6.2rem);line-height:.98}
 .viva .passo::before{content:"";opacity:var(--ombra,1);position:absolute;inset:0;pointer-events:none;background:linear-gradient(78deg,rgba(14,7,5,.72),rgba(14,7,5,.44) 28%,transparent 54%)}      /* ombra solo dietro le parole */
 .viva .passo.destra::before{background:linear-gradient(-78deg,rgba(14,7,5,.72),rgba(14,7,5,.44) 28%,transparent 54%)}
 .viva canvas{display:block;position:absolute;inset:0;width:100%;height:100%}
-.viva .passo{--v:0;position:absolute;inset:0;z-index:2;min-height:0;opacity:var(--v);overflow:visible}      /* invisibile ma raggiungibile: con Tab la camera va alla festa giusta */
+.viva .passo{will-change:opacity;--v:0;position:absolute;inset:0;z-index:2;min-height:0;opacity:var(--v);overflow:visible}      /* invisibile ma raggiungibile: con Tab la camera va alla festa giusta */
 .viva .passo:not(.acceso){pointer-events:none}
 .viva .passo .ferma{display:none}
-.viva .passo>div{transform:translateY(calc((1 - var(--v))*44px*var(--s,1) + var(--sale,0px)))}
+.viva .passo>div{will-change:transform;transform:translateY(calc((1 - var(--v))*44px*var(--s,1) + var(--sale,0px)))}
 
 
 /* richiesta: righe da compilare, come sul registro delle prenotazioni */
@@ -122,16 +123,16 @@ h1,.strada{font-size:clamp(3.1rem,5.9vw,6.2rem);line-height:.98}
 .unito{--busta:260vh;--busta:260lvh}
 .unito .corsa{display:block;height:var(--busta)}
 .unito .invito{position:sticky;top:0;z-index:2;opacity:0}
+.unito .invito:not(.letta){will-change:transform,opacity}
 .unito .invito.fuori{opacity:1}
 .unito .invito.letta{pointer-events:auto}
 .unito .busta{display:block;position:sticky;top:0;z-index:1;height:100vh;height:100lvh;margin-bottom:-100vh;margin-bottom:-100lvh;overflow:clip;perspective:1700px;visibility:hidden}
 .unito .busta.davanti{z-index:3}
-.unito .parete .scena::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:var(--buio,0);background:radial-gradient(90% 80% at 50% 56%,rgba(16,4,8,.34),rgba(7,2,4,.90))}
+.buio{position:absolute;inset:0;z-index:3;pointer-events:none;opacity:0;will-change:opacity;background:radial-gradient(90% 80% at 50% 56%,rgba(16,4,8,.34),rgba(7,2,4,.90))}
 .busta>div{position:absolute;left:50%;top:0;aspect-ratio:1400/960;transform-style:preserve-3d;will-change:transform}
 .busta img{position:absolute;left:0;top:0;width:100%;height:auto;transform-origin:50% 0}
 .busta .dentro{border-radius:3px;box-shadow:0 40px 90px 6px rgba(0,0,0,.62)}
-.busta .tasca{filter:drop-shadow(0 -2px 4px rgba(20,4,8,.55))}
-.busta .lembo{will-change:transform}
+.busta .lembo{will-change:transform,filter}
 .invito{position:relative;min-height:100vh;min-height:100lvh;transform-origin:50% 0;background:linear-gradient(104deg,rgba(255,249,235,.30),transparent 42%,rgba(74,44,20,.20)),#ece0cd url(../img/invito-carta.webp) 0 0/512px;box-shadow:0 2px 0 #cdbb9b,0 4px 0 #a8916b,0 0 90px 14px rgba(5,2,3,.62);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:48px clamp(40px,7vw,130px);padding:clamp(110px,15vh,170px) max(var(--lato),calc(var(--orlo)*.86));align-items:start;align-content:center}
 .invito::before{content:"";position:absolute;inset:0;pointer-events:none;border:var(--orlo) solid transparent;border-image:url(../img/invito-oro.webp) 170 stretch}
 .richiesta::after{content:"";position:absolute;left:0;right:0;top:100%;height:70px;pointer-events:none;background:linear-gradient(180deg,rgba(5,3,6,.62),rgba(5,3,6,.22) 38%,transparent)}      /* l'ombra del muro sulla foto */

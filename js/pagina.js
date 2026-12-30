@@ -28,30 +28,31 @@ document.querySelectorAll('[data-tipo]').forEach(a => a.addEventListener('click'
 
 /* la parete delle feste diventa viva quando sta per arrivare; senza 3D o con le animazioni ridotte restano le immagini ferme */
 const si3d = () => { try { return !new URLSearchParams(location.search).has('senza3d') && !!document.createElement('canvas').getContext('webgl2'); } catch (_) { return false; } };
-if (!calma.matches && si3d()) { parete.classList.add('viva'); document.documentElement.classList.add('unito'); lettera(); new ResizeObserver(() => document.documentElement.style.setProperty('--forma', forma.offsetHeight + 'px')).observe(forma); new IntersectionObserver((es, o) => { if (es.some(e => e.isIntersecting)) { o.disconnect(); import('./parete.js').catch(() => { parete.classList.remove('viva'); document.documentElement.classList.remove('unito'); }); } }, { rootMargin: '160% 0px' }).observe(parete); }
+if (!calma.matches && si3d()) { parete.classList.add('viva'); document.documentElement.classList.add('unito'); lettera(); new ResizeObserver(() => document.documentElement.style.setProperty('--forma', forma.offsetHeight + 'px')).observe(forma); let chiamata = false; const chiama = () => { if (chiamata) return; chiamata = true; import('./parete.js').catch(() => { parete.classList.remove('viva'); document.documentElement.classList.remove('unito'); }); }; film.addEventListener('primo', () => setTimeout(chiama, 60), { once: true });      // la parete si prepara subito, prima che si cominci a scorrere
+ new IntersectionObserver((es, o) => { if (es.some(e => e.isIntersecting)) { o.disconnect(); chiama(); } }, { rootMargin: '160% 0px' }).observe(parete); }
 
 /* la lettera: la palla e' uscita (parete.js), la busta arriva, il lembo si apre, la lettera esce e diventa la richiesta. T conta gli schermi da quando la richiesta entra dal basso */
 function lettera() {
-  const el = (t, c, p) => { const e = document.createElement(t); e.className = c; p.append(e); return e; }, img = (n, c, p) => { const e = el('img', c, p); e.alt = ''; e.decoding = 'sync'; e.src = `img/${n}.webp`; e.decode().catch(() => {}); return e; };
+  const el = (t, c, p) => { const e = document.createElement(t); e.className = c; p.append(e); return e; }, img = (n, c, p) => { const e = el('img', c, p); e.alt = ''; e.decoding = 'async'; e.src = `img/${n}.webp`; e.decode().catch(() => {}); return e; };
   const dietro = document.createElement('div'), davanti = document.createElement('div'); dietro.className = 'busta retro'; davanti.className = 'busta davanti'; dietro.ariaHidden = davanti.ariaHidden = 'true'; forma.prepend(dietro, davanti); el('div', 'corsa', forma);
   const A = el('div', '', dietro), B = el('div', '', davanti); img('busta-dentro', 'dentro', A); const lemboD = img('busta-lembo-dentro', 'lembo', A); img('busta-tasca', 'tasca', B); const lemboF = img('busta-lembo', 'lembo', B); const carta = [new Image(), new Image()]; carta[0].src = 'img/invito-carta.webp'; carta[1].src = 'img/invito-oro.webp'; carta.forEach(i => i.decode().catch(() => {}));
-  const FINE = 3.34, tra = (a, b, x) => { x = Math.min(1, Math.max(0, (x - a) / (b - a))); return x * x * (3 - 2 * x); }, dolce = (a, b, x) => { x = Math.min(1, Math.max(0, (x - a) / (b - a))); return x < .5 ? 4 * x * x * x : 1 - (2 - 2 * x) ** 3 / 2; }, mix = (a, b, x) => a + (b - a) * x;
+  const buio = el('div', 'buio', parete.querySelector('.scena')); let veloce = 0; const FINE = 3.34, tra = (a, b, x) => { x = Math.min(1, Math.max(0, (x - a) / (b - a))); return x * x * (3 - 2 * x); }, dolce = (a, b, x) => { x = Math.min(1, Math.max(0, (x - a) / (b - a))); return x < .5 ? 4 * x * x * x : 1 - (2 - 2 * x) ** 3 / 2; }, mix = (a, b, x) => a + (b - a) * x;
   let T = 0, t0 = 0, vivo = false, largo = 0;
   const posa = () => {
     const W = forma.clientWidth, H = dietro.offsetHeight, w = Math.min(W * .9, H * .74, 900), h = w * 960 / 1400, su = H * .585 - h / 2, finita = T >= FINE;
     if (w !== largo) { largo = w; A.style.width = B.style.width = w + 'px'; }
-    dietro.style.visibility = davanti.style.visibility = T > .02 && !finita ? 'visible' : 'hidden'; parete.style.setProperty('--buio', tra(.3, 1.15, T).toFixed(3));
+    dietro.style.visibility = davanti.style.visibility = finita ? 'hidden' : 'visible'; buio.style.opacity = tra(.3, 1.15, T).toFixed(3);
     const a = 1 - tra(.45, 1.36, T), giu = dolce(2.5, 3.24, T) * (H - su + h * .2), mossa = `translate3d(-50%,${(su + a * H * .3 + giu).toFixed(1)}px,0) rotateX(${(a * 40).toFixed(2)}deg) rotateY(${(a * -18).toFixed(2)}deg) rotateZ(${(a * -12).toFixed(2)}deg)`; A.style.transform = B.style.transform = mossa;
     const g = dolce(1.48, 2.06, T) * 180, giro = `rotateX(${g.toFixed(2)}deg)`, luce = `brightness(${(1 - .42 * Math.sin(g * Math.PI / 180)).toFixed(3)})`; for (const [e, si] of [[lemboF, g < 90], [lemboD, g >= 90]]) { e.style.visibility = si ? 'inherit' : 'hidden'; if (si) { e.style.transform = giro; e.style.filter = luce; } }
     invito.classList.toggle('fuori', T > 1.5); invito.classList.toggle('letta', finita);
     if (finita || T <= 1.5) { invito.style.cssText = ''; return; }
     const esce = dolce(1.96, 2.56, T), cresce = dolce(2.5, FINE, T), k = mix(w * .93 / W, 1, cresce), y = mix(mix(su + h * .04, Math.max(H * .09, su - h * .62), esce), 0, cresce), alta = invito.offsetHeight, taglio = Math.max(0, alta - (su + h + giu - h * .02 - y) / k);
-    invito.style.cssText = `will-change:transform;transform:translate3d(0,${y.toFixed(1)}px,0) scale(${k.toFixed(4)}) perspective(1700px) rotateX(${(-9 * Math.sin(cresce * Math.PI)).toFixed(2)}deg);clip-path:inset(-120px -120px ${taglio > 0 ? taglio.toFixed(1) : -120}px -120px)`;
+    invito.style.cssText = `transform:translate3d(0,${y.toFixed(1)}px,0) scale(${k.toFixed(4)}) perspective(1700px) rotateX(${(-9 * Math.sin(cresce * Math.PI)).toFixed(2)}deg);clip-path:inset(-120px -120px ${taglio > 0 ? taglio.toFixed(1) : -120}px -120px)`;
   };
   const giro = t => {
     const f = forma.getBoundingClientRect(), H = dietro.offsetHeight || innerHeight, si = document.documentElement.classList.contains('unito');
     if (!si) { invito.style.cssText = ''; vivo = false; return; }
-    const m = Math.min(4, Math.max(0, 1 - f.top / H)), dt = Math.min(.05, t0 ? (t - t0) / 1000 : .016); t0 = t; T = Math.abs(m - T) < .0006 || Math.abs(m - T) > 1.2 ? m : T + (m - T) * (1 - Math.exp(-dt * 9)); posa(); chiedi();
+    const m = Math.min(4, Math.max(0, 1 - f.top / H)), dt = Math.min(.05, t0 ? (t - t0) / 1000 : .016); t0 = t; if (Math.abs(m - T) > 1.6) { T = m; veloce = 0; } else { const w = 10, d = T - m, e = Math.exp(-w * dt), q = (veloce + w * d) * dt; T = m + (d + q) * e; veloce = (veloce - w * q) * e; if (Math.abs(T - m) < .0005 && Math.abs(veloce) < .004) { T = m; veloce = 0; } } posa(); chiedi();
     if (T !== m) requestAnimationFrame(giro); else { vivo = false; t0 = 0; }
   };
   const sveglia = () => { if (!vivo) { vivo = true; requestAnimationFrame(giro); } };
